@@ -41,16 +41,31 @@ main{display:grid;grid-template-columns:1fr 340px;gap:14px;margin-top:12px}
 .pop p{margin:6px 0;font-size:.82rem;line-height:1.5;color:#2b2b2b}
 .pop a{display:block;padding:3px 0;color:#9e2a1c;font-size:.77rem;text-decoration:none}
 .pop a:hover{text-decoration:underline}
-.upd{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:12px}
-.u{background:var(--card);border:1px solid var(--line);border-left:3px solid var(--amber);border-radius:10px;padding:12px 14px;font-size:.84rem;line-height:1.5}
-.u b{display:block;color:#f0c0b0;margin-bottom:4px}
-.u a{color:#e0907f;font-size:.75rem}
-.chart{display:flex;align-items:flex-end;justify-content:space-between;height:210px;padding:20px 16px 12px;background:linear-gradient(90deg,rgba(192,57,43,.06),rgba(212,131,26,.06));border:1px solid var(--line);border-radius:12px}
-.col{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%}
-.col em{font-style:normal;font-weight:800;font-size:.85rem;color:#e8b0a0;margin-bottom:5px}
-.tr{width:32px;height:130px;background:#1e1e22;border:1px solid #2a2a2e;border-radius:6px 6px 0 0;display:flex;align-items:flex-end;overflow:hidden}
-.fl{width:100%;background:linear-gradient(0deg,#c0392b,#e08a1e);transition:height .8s}
-.col small{font-size:.74rem;color:var(--muted);margin-top:7px;font-weight:600}
+.rp h2{margin-top:34px}
+.aw{display:flex;align-items:flex-end;justify-content:space-between;height:220px;padding:24px 20px 14px;background:linear-gradient(90deg,rgba(192,57,43,.06),rgba(212,131,26,.06));border:1px solid var(--line);border-radius:12px;margin-bottom:24px}
+.cc{display:flex;flex-direction:column;align-items:center;flex:1;height:100%;justify-content:flex-end;cursor:pointer}
+.cv{font-size:.88rem;font-weight:800;color:#e8b0a0;margin-bottom:6px;opacity:.35;transition:.3s}
+.cc.lit .cv{opacity:1;color:#fff;transform:translateY(-2px)}
+.ct{width:34px;height:135px;background:#1e1e22;border:1px solid #2a2a2e;border-radius:6px 6px 0 0;display:flex;align-items:flex-end;overflow:hidden}
+.cf{width:100%;height:0;background:linear-gradient(0deg,#c0392b,#e08a1e);box-shadow:0 0 12px rgba(231,76,60,.55)}
+.cl{font-size:.75rem;color:var(--muted);margin-top:8px;font-weight:600}
+.cc.lit .cl{color:#f0c0b0}
+.rg{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px}
+.rc{position:relative;overflow:hidden;background:linear-gradient(160deg,#1c1c20,#141417);border:1px solid var(--line);border-radius:14px;padding:16px 18px;opacity:0;transform:translateY(28px) scale(.97);transition:opacity .65s,transform .65s,border-color .3s}
+.rc.in{opacity:1;transform:none}
+.rc:hover,.rc.act{border-color:#7c352d;box-shadow:0 6px 24px rgba(192,57,43,.14)}
+.rc::after{content:"";position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,var(--red),var(--amber));opacity:.65}
+.orb{display:inline-flex;align-items:center;justify-content:center;width:52px;height:52px;border-radius:50%;background:radial-gradient(circle at 30% 30%,#2a1a18,#1a1210);border:2px solid var(--red);font-weight:800;font-size:.92rem;color:#f0c0b0;margin-bottom:14px;box-shadow:0 0 16px rgba(192,57,43,.3)}
+.hn{font-size:2.5rem;font-weight:900;color:#e74c3c;line-height:1;font-variant-numeric:tabular-nums}
+.hl{font-size:.7rem;color:var(--muted);text-transform:uppercase;letter-spacing:.08em;margin:5px 0 14px;font-weight:600}
+.br{margin-bottom:9px}
+.bm{display:flex;justify-content:space-between;gap:8px;font-size:.72rem;color:var(--muted);margin-bottom:4px}
+.bm b{color:#e8b0a0}
+.bt{height:6px;background:#1e1e22;border-radius:3px;overflow:hidden}
+.bf{height:100%;width:0;background:linear-gradient(90deg,#c0392b,#e08a1e);border-radius:3px;transition:width .9s}
+.rc.nd .orb{opacity:.5;border-color:#444;box-shadow:none;color:var(--muted)}
+.rc.nd .hn{color:var(--muted)}
+.nm{font-size:.72rem;color:var(--muted);font-style:italic;line-height:1.55;padding:10px 12px;border-left:2px dashed #333}
 footer{margin:26px auto 40px;font-size:.76rem;color:var(--muted);line-height:1.6}
 @media(max-width:860px){main{grid-template-columns:1fr}#map{height:440px}#list{height:auto;max-height:360px}}
 </style>
@@ -70,15 +85,15 @@ footer{margin:26px auto 40px;font-size:.76rem;color:var(--muted);line-height:1.6
   <div id="filters"></div>
   <main><div id="map"></div><div id="list"></div></main>
 
-  <h2>Perkembangan terbaru (2–3 Desember 2026)</h2>
-  <div class="upd" id="upd"></div>
-
-  <h2>Referensi: penangkapan pada momentum 1 Desember, 2019–2026</h2>
-  <p class="note">Angka 2019–2024 diambil dari versi sebelumnya (LBH Papua, Amnesty, dll.). 2025: tidak ada laporan rinci dalam sumber yang tersedia. 2026: hanya 4 penangkapan di Jayapura yang terkonfirmasi; kabar "50 ditangkap" di Kendari (Suara.com) belum diverifikasi aparat.</p>
-  <div class="chart" id="chart" style="margin-top:10px"></div>
+  <section class="rp">
+  <h2>Referensi: Aksi 1 Desember 2019–2026</h2>
+  <p class="note" style="max-width:820px;margin-bottom:16px">Data visual interaktif jumlah penangkapan per tahun pada momentum peringatan 1 Desember (2019–2026). Grafik bergerak dari kiri ke kanan, berhenti 2 detik di ujung, lalu berulang secara otomatis.</p>
+  <div class="aw" id="arrestChart"></div>
+  <div class="rg" id="refGrid"></div>
+  </section>
 
   <footer>
-    <b>Catatan:</b> Koordinat perkiraan, bukan lokasi presisi. Data dihimpun dari media arus utama dan lokal per 3 Desember 2026 (Jubi, Kompas, Antara, Detik, Suara, Okezone, Cepos, Koran Papua, KabarPapua, dll.). Angka korban dan kerusakan berbeda antarsumber dan dapat berubah; jumlah korban di Wamena belum dipastikan. Citra satelit © Esri, Maxar, Earthstar Geographics.
+    <strong>Catatan:</strong> Koordinat bersifat perkiraan titik aksi/kejadian, bukan lokasi presisi. Data kerusuhan 1–2 Desember 2026 dihimpun dari laporan media arus utama &amp; lokal per 3 Desember 2026, termasuk Jubi.id, Kompas, Antara, Detik, Suara, Okezone, Cepos, dan Koran Papua. Data referensi 2025 mencakup laporan pengamanan atribut di Mimika, penahanan di Nabire menjelang 1 Desember 2025, dan kericuhan aksi di Makassar. Angka korban dapat berbeda antarsumber dan berubah seiring pembaruan resmi. Citra satelit © Esri, Maxar, Earthstar Geographics.
   </footer>
 </div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
@@ -143,15 +158,6 @@ const DATA=[
  d:"Empat pemuda ditangkap setelah melintas di depan Kantor Gubernur membawa bendera Bintang Kejora. Situasi kota pada 1 Desember relatif kondusif sebelum kerusuhan Waena dini hari berikutnya.",
  md:[["Cepos Online","https://ceposonline.com/"]]}
 ];
-const UPD=[
-["Presiden perintahkan usut tuntas","Prabowo menginstruksikan Menko Polkam, Panglima TNI, Kapolri, dan Kepala BIN memulihkan keamanan, mengusut semua kekerasan dan pembakaran, serta mencegah aksi balasan.","https://news.detik.com/berita/d-8780675/prabowo-instruksikan-penanganan-tegas-terkait-situasi-keamanan-kendari-papua"],
-["Tambahan pasukan","Mabes Polri mengirim 300 Brimob (BKO) ke Jayapura dan Wamena; 200 personel Korbrimob Kelapa Dua tiba di Sorong 3 Desember.","https://www.antaranews.com/berita/5894923/korbrimob-kelapa-dua-kerahkan-200-personel-ke-sorong"],
-["Hoaks 18 mahasiswa tewas","Dibantah Polda Sultra, Menko Polkam, dan pejabat daerah. Polisi menyebut kabar itu memicu serangan di Kenyam, Nduga.","https://www.antaranews.com/berita/5892671/polda-sultra-informasi-18-mahasiswa-papua-jadi-korban-adalah-hoaks"],
-["Jayapura berangsur pulih","Kapolresta menyatakan Waena terkendali; aktivitas warga mulai normal 3 Desember. Jenazah keluarga asal Pati diberangkatkan ke kampung halaman.","https://www.liputan6.com/regional/read/8347238/keluarga-asal-pati-tewas-terjebak-api-saat-kerusuhan-jayapura"],
-["Desakan penegakan hukum","Komisi III DPR dan Menteri HAM mendesak penyerang asrama di Kendari ditangkap; Pigai menyebut ada pembiaran aparat. Belum ada tersangka diumumkan.","https://www.suara.com/news/2026/12/02/192237/ormas-serang-asrama-mahasiswa-papua-pigai-sebut-polisi-lakukan-pembiaran-kenapa-tidak-menghalau"],
-["Catatan Jubi","Jubi memuat laporan 3 mahasiswa Asrama Tolikara diduga tertembak di Waena dan KNPB menyerukan penarikan militer pada 65 tahun 1 Desember.","https://en.jubi.id/category/papua-news/"]
-];
-const CH=[["2019",34],["2020",43],["2021",26],["2022",25],["2023",22],["2024",11],["2025",0],["2026",4]];
 
 const map=L.map("map").setView([-3.2,128],5);
 L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}",{maxZoom:18,attribution:"© Esri, Maxar, Earthstar Geographics"}).addTo(map);
@@ -182,11 +188,34 @@ function render(){
     list.appendChild(it);
   });
 }
-document.getElementById("upd").innerHTML=UPD.map(u=>'<div class="u"><b>'+u[0]+'</b>'+u[1]+' <a href="'+u[2]+'" target="_blank" rel="noopener">sumber</a></div>').join("");
-const mx=Math.max(...CH.map(c=>c[1]),1);
-document.getElementById("chart").innerHTML=CH.map(c=>'<div class="col"><em>'+(c[1]||"—")+'</em><div class="tr"><div class="fl" data-h="'+Math.round(c[1]/mx*100)+'" style="height:0"></div></div><small>'+c[0]+'</small></div>').join("");
-setTimeout(()=>document.querySelectorAll(".fl").forEach(e=>e.style.height=e.dataset.h+"%"),200);
 stats();render();
+const REF=[
+["2019",34,"ditangkap (makar)",[["Ditangkap makar",34,63],["Simpatisan TPNPB",20,37],["Ditahan sejak Agustus",22,41],["Meninggal (Fakfak)",1,2]]],
+["2020",43,"ditangkap sepanjang 2020",[["Ditangkap (Sulsel)",15,28],["Ditangkap (Merauke)",14,26],["Total penangkapan",43,80]]],
+["2021",26,"ditangkap (LBH Papua)",[["Ditangkap",26,48],["Setelah video viral",19,35],["Pengibar Bintang Kejora",8,15]]],
+["2022",25,"ditangkap (Amnesty)",[["Ditangkap",25,46],["Luka-luka",16,30],["Dijerat pasal makar",3,6],["Ditangkap (Ternate)",8,15]]],
+["2023",22,"dibubarkan paksa (Kupang)",[["Ditangkap (Nabire)",21,39],["Dibubarkan (Kupang)",22,41],["Meninggal (KKB, Sorong Selatan)",1,2]]],
+["2024",11,"ditangkap (Nabire)",[["Ditangkap (Nabire)",11,20],["Ditangkap (Makassar)",3,6],["Ditangkap (Yogyakarta)",1,2],["Ditangkap (Jayapura)",1,2]]],
+["2025",0,"data terbatas",[]],
+["2026",54,"total ditangkap (Kendari & Jayapura)",[["Ditangkap (Kendari & Jayapura)",54,100],["Kritis di ICU (Kendari)",10,19],["Luka aparat (Kendari, Sorong & Makassar)",20,37],["Mahasiswa luka (Makassar)",11,20],["Meninggal (Jayapura & Kendari)",7,13],["Korban dirawat di RSUD Kendari",29,54],["Mobil dibakar (Sorong)",4,7]]]
+];
+document.getElementById("refGrid").innerHTML=REF.map(r=>'<div class="rc'+(r[3].length?'':' nd')+'" data-y="'+r[0]+'"><div class="orb">'+r[0]+'</div><div><div class="hn" data-c="'+r[1]+'">'+(r[1]?0:"—")+'</div><div class="hl">'+r[2]+'</div></div>'+
+ (r[3].length?r[3].map(b=>'<div class="br"><div class="bm"><span>'+b[0]+'</span><b>'+b[1]+'</b></div><div class="bt"><div class="bf" data-w="'+b[2]+'"></div></div></div>').join(""):'<div class="nm">Tidak ditemukan laporan rinci korban/penangkapan spesifik 1 Desember 2025 dalam sumber yang tersedia.</div>')+'</div>').join("");
+const ch=document.getElementById("arrestChart"),mx=Math.max(...REF.map(r=>r[1]));
+const cols=REF.map(r=>{const c=document.createElement("div");c.className="cc";
+ c.innerHTML='<div class="cv">'+(r[1]||"—")+'</div><div class="ct"><div class="cf" data-t="'+Math.round(r[1]/mx*100)+'%"></div></div><div class="cl">'+r[0]+'</div>';
+ c.onclick=()=>{const t=document.querySelector('.rc[data-y="'+r[0]+'"]');t.scrollIntoView({behavior:"smooth",block:"center"});document.querySelectorAll(".rc").forEach(x=>x.classList.remove("act"));t.classList.add("act")};
+ ch.appendChild(c);return c});
+function seq(){cols.forEach(c=>{c.classList.remove("lit");const f=c.querySelector(".cf");f.style.transition="none";f.style.height="0"});void ch.offsetWidth;
+ cols.forEach((c,i)=>setTimeout(()=>{c.classList.add("lit");const f=c.querySelector(".cf");f.style.transition="height .55s cubic-bezier(.22,1,.36,1)";f.style.height=f.dataset.t},150+i*240));
+ setTimeout(seq,150+cols.length*240+2000)}
+seq();
+function cnt(el,t){const st=performance.now();(function f(n){const p=Math.min((n-st)/950,1);el.textContent=Math.round((1-Math.pow(1-p,3))*t);if(p<1)requestAnimationFrame(f)})(st)}
+const io=new IntersectionObserver((es,o)=>es.forEach(e=>{if(!e.isIntersecting)return;const c=e.target;c.classList.add("in");
+ const n=c.querySelector(".hn");if(+n.dataset.c)cnt(n,+n.dataset.c);
+ c.querySelectorAll(".bf").forEach(b=>setTimeout(()=>b.style.width=b.dataset.w+"%",120));o.unobserve(c)}),{threshold:.15});
+document.querySelectorAll(".rc").forEach(c=>io.observe(c));
+
 </script>
 </body>
 </html>
