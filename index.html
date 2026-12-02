@@ -3,65 +3,233 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Peta Aksi 1 Desember 2026 – Isu Papua</title>
+<title>Peta Gejolak Papua – 1–2 Desember 2026</title>
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
 <style>
-  :root { --bg:#f6f5f1; --card:#fff; --text:#1d1d1b; --muted:#6b6a64; --line:#e2e0d8;
-          --red:#d64545; --amber:#e08a1e; --green:#2f9e6b; }
-  @media (prefers-color-scheme: dark) {
-    :root { --bg:#161615; --card:#222221; --text:#ecebe6; --muted:#9a9890; --line:#34332f; }
+  :root {
+    --bg:#0d0d0f;
+    --card:#18181b;
+    --text:#e8e6e1;
+    --muted:#8a8780;
+    --line:#2a2a2e;
+    --red:#c0392b;
+    --red-bright:#e74c3c;
+    --amber:#d4831a;
+    --green:#27ae60;
   }
   * { box-sizing:border-box; }
-  body { margin:0; font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
-         background:var(--bg); color:var(--text); }
-  header { padding:20px 20px 8px; max-width:1200px; margin:0 auto; }
-  h1 { font-size:1.4rem; margin:0 0 6px; }
-  header p { margin:0; color:var(--muted); font-size:.92rem; line-height:1.5; }
-  .stats { display:flex; gap:10px; flex-wrap:wrap; max-width:1200px; margin:12px auto 0; padding:0 20px; }
-  .stat { background:var(--card); border:1px solid var(--line); border-radius:10px; padding:8px 14px; font-size:.85rem; }
-  .stat b { display:block; font-size:1.25rem; }
-  .filters { max-width:1200px; margin:12px auto 0; padding:0 20px; display:flex; gap:8px; flex-wrap:wrap; }
-  .chip { border:1px solid var(--line); background:var(--card); color:var(--text); padding:6px 14px;
-          border-radius:999px; cursor:pointer; font-size:.85rem; display:flex; align-items:center; gap:6px; }
-  .chip.active { border-color:var(--text); font-weight:600; }
-  .dot { width:10px; height:10px; border-radius:50%; display:inline-block; }
-  main { max-width:1200px; margin:12px auto; padding:0 20px; display:grid;
-         grid-template-columns:1fr 320px; gap:14px; }
-  #map { height:620px; border-radius:12px; border:1px solid var(--line); z-index:0; }
-  #list { height:620px; overflow-y:auto; display:flex; flex-direction:column; gap:8px; }
-  .item { background:var(--card); border:1px solid var(--line); border-radius:10px; padding:10px 12px;
-          cursor:pointer; font-size:.85rem; }
-  .item:hover { border-color:var(--text); }
-  .item strong { display:flex; align-items:center; gap:7px; margin-bottom:3px; }
-  .item span.s { color:var(--muted); line-height:1.4; display:block; }
-  .pin { width:22px; height:22px; border-radius:50% 50% 50% 0; transform:rotate(-45deg);
-         border:2px solid #fff; box-shadow:0 2px 6px rgba(0,0,0,.4); }
-  .pin i { display:block; width:8px; height:8px; background:#fff; border-radius:50%; margin:5px; }
-  .popup h3 { margin:0 0 4px; font-size:1rem; }
-  .popup .tag { display:inline-block; font-size:.7rem; color:#fff; padding:2px 8px; border-radius:999px; margin-bottom:6px; }
-  .popup p { margin:6px 0; font-size:.85rem; line-height:1.45; }
-  .popup ul { margin:4px 0 0 16px; padding:0; font-size:.82rem; line-height:1.4; }
+  body {
+    margin:0;
+    font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+    background:var(--bg);
+    color:var(--text);
+  }
+  header {
+    padding:20px 20px 8px;
+    max-width:1200px;
+    margin:0 auto;
+  }
+  h1 {
+    font-size:1.4rem;
+    margin:0 0 6px;
+    color:#f0c0b0;
+    letter-spacing:0.3px;
+  }
+  header p {
+    margin:0;
+    color:var(--muted);
+    font-size:.9rem;
+    line-height:1.55;
+  }
+  .stats {
+    display:flex;
+    gap:10px;
+    flex-wrap:wrap;
+    max-width:1200px;
+    margin:12px auto 0;
+    padding:0 20px;
+  }
+  .stat {
+    background:var(--card);
+    border:1px solid var(--line);
+    border-radius:10px;
+    padding:8px 14px;
+    font-size:.85rem;
+    color:var(--muted);
+  }
+  .stat b {
+    display:block;
+    font-size:1.35rem;
+    color:var(--text);
+  }
+  .stat.highlight b { color:var(--red-bright); }
+  .filters {
+    max-width:1200px;
+    margin:12px auto 0;
+    padding:0 20px;
+    display:flex;
+    gap:8px;
+    flex-wrap:wrap;
+  }
+  .chip {
+    border:1px solid var(--line);
+    background:var(--card);
+    color:var(--text);
+    padding:6px 14px;
+    border-radius:999px;
+    cursor:pointer;
+    font-size:.85rem;
+    display:flex;
+    align-items:center;
+    gap:6px;
+    transition:border-color .2s, background .2s;
+  }
+  .chip:hover { border-color:#555; }
+  .chip.active {
+    border-color:var(--red-bright);
+    background:#1f1210;
+  }
+  .dot {
+    width:10px;
+    height:10px;
+    border-radius:50%;
+    display:inline-block;
+  }
+  main {
+    max-width:1200px;
+    margin:12px auto;
+    padding:0 20px;
+    display:grid;
+    grid-template-columns:1fr 320px;
+    gap:14px;
+  }
+  #map {
+    height:620px;
+    border-radius:12px;
+    border:1px solid var(--line);
+    z-index:0;
+    background:#0a0a0b;
+  }
+  /* 卫星图暗色遮罩，让整体更 gloomy */
+  .leaflet-tile-pane {
+    filter: brightness(0.55) contrast(1.1) saturate(0.7);
+  }
+  #list {
+    height:620px;
+    overflow-y:auto;
+    display:flex;
+    flex-direction:column;
+    gap:8px;
+  }
+  .item {
+    background:var(--card);
+    border:1px solid var(--line);
+    border-radius:10px;
+    padding:10px 12px;
+    cursor:pointer;
+    font-size:.85rem;
+    transition:border-color .2s;
+  }
+  .item:hover { border-color:#555; }
+  .item strong {
+    display:flex;
+    align-items:center;
+    gap:7px;
+    margin-bottom:4px;
+    color:#f0e8e0;
+  }
+  .item span.s {
+    color:var(--muted);
+    line-height:1.45;
+    display:block;
+  }
+  .item .date-badge {
+    font-size:.65rem;
+    padding:1px 6px;
+    border-radius:999px;
+    background:#2a1a18;
+    color:#c08070;
+    margin-left:auto;
+    white-space:nowrap;
+  }
+  .pin {
+    width:22px;
+    height:22px;
+    border-radius:50% 50% 50% 0;
+    transform:rotate(-45deg);
+    border:2px solid #ddd;
+    box-shadow:0 2px 8px rgba(0,0,0,.7);
+  }
+  .pin i {
+    display:block;
+    width:8px;
+    height:8px;
+    background:#fff;
+    border-radius:50%;
+    margin:5px;
+  }
+  .popup h3 {
+    margin:0 0 4px;
+    font-size:1rem;
+    color:#1d1d1b;
+  }
+  .popup .tag {
+    display:inline-block;
+    font-size:.7rem;
+    color:#fff;
+    padding:2px 8px;
+    border-radius:999px;
+    margin-bottom:6px;
+  }
+  .popup .date-line {
+    font-size:.72rem;
+    color:#888;
+    margin-bottom:4px;
+  }
+  .popup p {
+    margin:6px 0;
+    font-size:.85rem;
+    line-height:1.5;
+    color:#333;
+  }
+  .popup ul {
+    margin:4px 0 0 16px;
+    padding:0;
+    font-size:.82rem;
+    line-height:1.45;
+    color:#333;
+  }
   .popup small { color:#777; }
-  footer { max-width:1200px; margin:0 auto 30px; padding:0 20px; font-size:.8rem; color:var(--muted); line-height:1.6; }
+  footer {
+    max-width:1200px;
+    margin:0 auto 30px;
+    padding:0 20px;
+    font-size:.78rem;
+    color:var(--muted);
+    line-height:1.6;
+  }
   footer a { color:inherit; }
   @media (max-width:860px) {
     main { grid-template-columns:1fr; }
-    #map { height:480px; } #list { height:auto; max-height:360px; }
+    #map { height:480px; }
+    #list { height:auto; max-height:360px; }
   }
 </style>
 </head>
 <body>
 
 <header>
-  <h1>Peta Aksi Peringatan 1 Desember 2026 – Isu Papua</h1>
-  <p>Sebaran aksi unjuk rasa pada Selasa, 1 Desember 2026, bertepatan dengan 65 tahun peringatan 1 Desember 1961
-     yang oleh sebagian kelompok Papua dikenal sebagai hari deklarasi kemerdekaan Papua Barat.
-     Klik titik pada peta untuk melihat keterangan.</p>
+  <h1>Peta Gejolak Papua — 1 & 2 Desember 2026</h1>
+  <p>
+    Sebaran aksi peringatan 1 Desember 2026 dan kerusuhan susulan pada dini hari 2 Desember 2026.
+    Kericuhan dipicu antara lain oleh insiden di Kendari yang memicu solidaritas dan aksi spontan
+    di sejumlah kota di Papua. Klik titik pada peta untuk melihat keterangan.
+  </p>
 </header>
 
 <div class="stats">
-  <div class="stat"><b id="sTotal">0</b>lokasi tercatat</div>
-  <div class="stat"><b id="sRicuh">0</b>berujung ricuh</div>
+  <div class="stat highlight"><b id="sTotal">0</b>lokasi tercatat</div>
+  <div class="stat highlight"><b id="sRicuh">0</b>berujung ricuh / rusuh</div>
   <div class="stat"><b id="sTertib">0</b>dilaporkan tertib</div>
 </div>
 
@@ -73,95 +241,162 @@
 </main>
 
 <footer>
-  <strong>Catatan:</strong> Koordinat bersifat perkiraan titik aksi, bukan lokasi presisi. Angka korban berasal dari
-  keterangan aparat dan laporan media, dan bisa berbeda antarsumber serta berubah seiring perkembangan.
-  Sumber: Kompas.com, IDN Times, Tirto.id, Cepos Online, Beritasatu, DetikPapua, dan sumber lain per 1–2 Desember 2026.
-  Peta dasar © OpenStreetMap contributors.
+  <strong>Catatan:</strong> Koordinat bersifat perkiraan titik aksi/kejadian, bukan lokasi presisi.
+  Data kerusuhan 2 Desember 2026 di Jayapura (Waena), Manokwari (Amban), Sorong, dan Timika
+  diambil dari laporan media per 2 Desember 2026. Angka korban dapat berbeda antarsumber
+  dan berubah seiring perkembangan. Sumber: Kompas.com, Tribunnews, RRI, Detik, Suara.com,
+  Seputarpapua, JagatPapua. Citra satelit © Esri, Maxar, Earthstar Geographics.
 </footer>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
 <script>
 const STATUS = {
-  ricuh:     { label: "Berujung ricuh",        color: "#d64545" },
-  diamankan: { label: "Ada pengamanan orang",  color: "#e08a1e" },
-  tertib:    { label: "Dilaporkan tertib",     color: "#2f9e6b" }
+  rusuh:     { label: "Kerusuhan / pembakaran", color: "#c0392b" },
+  ricuh:     { label: "Bentrok / gas air mata",  color: "#e74c3c" },
+  diamankan: { label: "Pengamanan / penangkapan", color: "#d4831a" },
+  tertib:    { label: "Dilaporkan tertib",        color: "#27ae60" }
 };
 
 const DATA = [
+  // ========== 2 DESEMBER 2026 – KERUSUHAN SUSULAN ==========
   {
-    nama: "Makassar, Sulawesi Selatan", status: "ricuh", lat: -5.1585, lng: 119.4140,
-    lokasi: "Depan Asrama Mahasiswa Papua, Jl. Lanto Daeng Pasewang",
-    ringkas: "Bentrok dengan polisi; pihak mengaku ormas melempari massa.",
-    detail: "Aksi mahasiswa Papua di depan asrama berujung ricuh saat massa hendak long march ke Monumen Mandala. Sekelompok orang yang mengaku dari ormas melempari mahasiswa, disusul lemparan batu dan tembakan gas air mata. Dilaporkan 2 polisi dan 2 mahasiswa terluka. LBH menyebut ada kelompok aksi tandingan, dan mahasiswa menuding polisi membiarkan ormas memprovokasi."
+    nama: "Jayapura (Waena / Perumnas 3), Papua",
+    status: "rusuh",
+    tanggal: "2 Des 2026, dini hari",
+    lat: -2.5900, lng: 140.6600,
+    lokasi: "Perumnas 3 Waena, Distrik Heram",
+    ringkas: "6 tewas, ruko & rumah dibakar, massa blokade jalan.",
+    detail: "Kericuhan terjadi sekitar pukul 01.00–02.00 WIT. Sekelompok massa memblokade jalan, membakar ban, lalu membakar sejumlah rumah dan ruko di Perumnas 3 Waena. Lima warga sipil dan satu anggota Polri (AKP Freddy Nixon Jouluis Simatauw) tewas. Tiga korban adalah satu keluarga penjual mie ayam yang terjebak di dalam kios yang dibakar. Dua korban lain ditemukan tewas dengan luka akibat penganiayaan. Situasi dilaporkan telah dikendalikan pada pagi hari, tetapi kawasan TKP belum dapat dilalui kendaraan saat penyelidikan berlangsung."
   },
   {
-    nama: "Yogyakarta, DIY", status: "ricuh", lat: -7.8014, lng: 110.3647,
-    lokasi: "Kawasan Titik Nol Kilometer / Prawirodirjan, Gondomanan",
-    ringkas: "Ratusan massa; gas air mata sampai ke lingkungan sekolah.",
-    detail: "Aliansi Mahasiswa Papua dan Front Rakyat Indonesia untuk West Papua berunjuk rasa; ratusan mahasiswa ikut serta. Massa berusaha menerobos Titik Nol yang sedang dipakai festival budaya. Polisi menembakkan dua kali gas air mata; asapnya masuk ke SMPN 2 Yogyakarta dan tiga siswa dibawa ke rumah sakit. Polda DIY menyampaikan permintaan maaf.",
-    tuntutan: ["Hak menentukan nasib sendiri bagi bangsa West Papua", "Cabut izin Proyek Strategis Nasional di Papua", "Tarik militer organik dan non-organik dari Tanah Papua", "Buka akses jurnalis nasional dan internasional", "Bebaskan tahanan politik"]
+    nama: "Manokwari (Amban), Papua Barat",
+    status: "rusuh",
+    tanggal: "2 Des 2026, dini hari",
+    lat: -0.8615, lng: 134.0620,
+    lokasi: "Kawasan Amban & beberapa ruas jalan kota",
+    ringkas: "Polsek Amban terbakar, jalan dilumpuhkan massa.",
+    detail: "Aksi massa melumpuhkan sejumlah ruas jalan di Kota Manokwari pada 2 Desember 2026. Bangunan Polsek Amban dilaporkan terbakar. Aksi ini dipicu oleh insiden pembakaran asrama mahasiswa asal Kabupaten Nduga di Kendari. Gubernur Papua Barat dan Kapolda setempat menyerukan warga menahan diri. Polda Papua Barat menyiagakan personel gabungan untuk mengendalikan situasi."
   },
   {
-    nama: "Kendari, Sulawesi Tenggara", status: "ricuh", lat: -3.9990, lng: 122.5165,
-    lokasi: "Bundaran Kantor Gubernur Sultra, Jl. Haluoleo, Kambu",
-    ringkas: "Bentrok dengan aparat; belasan aparat dilaporkan terluka.",
-    detail: "Aliansi Mahasiswa Papua Komite Kota Kendari (sekitar 50 orang) berorasi memperingati 65 tahun deklarasi kemerdekaan Papua Barat. Aparat menyebut ada pengibaran Bintang Kejora berukuran kecil. Bentrokan pecah. Laporan media menyebut 12–13 aparat terluka, satu di antaranya kritis dan dirujuk ke ICU; jumlah dan rincian korban berbeda antarsumber."
-  },
-  {
-    nama: "Kota Sorong, Papua Barat Daya", status: "ricuh", lat: -0.8790, lng: 131.2600,
+    nama: "Kota Sorong, Papua Barat Daya",
+    status: "rusuh",
+    tanggal: "2 Des 2026 (lanjutan)",
+    lat: -0.8790, lng: 131.2600,
     lokasi: "Beberapa titik di Kota Sorong",
-    ringkas: "Lemparan batu dan panah ke polisi; 5 polisi terluka.",
-    detail: "Kapolda Papua Barat Daya menyayangkan pelemparan batu dan penggunaan panah terhadap personel yang mengamankan aksi di sejumlah titik. Lima anggota Polri dilaporkan luka-luka, satu terkena panah, dan dirawat di RS Kasih Herlina."
+    ringkas: "4 mobil dibakar; kerusuhan susulan setelah aksi 1 Desember.",
+    detail: "Selain kericuhan pada 1 Desember yang menyebabkan 5 polisi terluka (satu terkena panah), situasi di Sorong berlanjut. Pada 2 Desember 2026 dilaporkan empat unit mobil dibakar di Kota Sorong. Polisi masih menyelidiki penyebab dan pelaku rangkaian pembakaran tersebut."
   },
   {
-    nama: "Jakarta Pusat, DKI Jakarta", status: "ricuh", lat: -6.1768, lng: 106.8228,
+    nama: "Timika (Mimika), Papua Tengah",
+    status: "ricuh",
+    tanggal: "2 Des 2026, dini hari",
+    lat: -4.5460, lng: 136.8880,
+    lokasi: "Bundaran Eme Neme Yauware (ENY), Jl. Budi Utomo",
+    ringkas: "Bakar ban di bundaran; protes insiden Kendari.",
+    detail: "Sekelompok warga membakar ban bekas di Bundaran ENY, Timika, pada 2 Desember 2026 dini hari. Aksi ini merupakan bentuk protes atas insiden penyerangan dan bentrokan yang melibatkan mahasiswa Papua di Kendari. Wakapolres Mimika turun langsung melakukan pendekatan persuasif. Petugas Damkar memadamkan api sekitar pukul 02.49 WIT, dan massa kemudian membubarkan diri."
+  },
+
+  // ========== 1 DESEMBER 2026 – AKSI AWAL ==========
+  {
+    nama: "Makassar, Sulawesi Selatan",
+    status: "ricuh",
+    tanggal: "1 Des 2026",
+    lat: -5.1585, lng: 119.4140,
+    lokasi: "Depan Asrama Mahasiswa Papua, Jl. Lanto Daeng Pasewang",
+    ringkas: "Bentrok dengan polisi; 2 polisi & 11 mahasiswa luka.",
+    detail: "Aksi mahasiswa Papua di depan asrama berujung ricuh saat massa hendak long march ke Monumen Mandala. Sekelompok orang yang mengaku dari ormas melempari mahasiswa, disusul lemparan batu dan tembakan gas air mata. Dilaporkan 2 polisi dan 11 mahasiswa terluka (4 luka berat). LBH menyebut ada kelompok aksi tandingan, dan mahasiswa menuding polisi membiarkan ormas memprovokasi."
+  },
+  {
+    nama: "Yogyakarta, DIY",
+    status: "ricuh",
+    tanggal: "1 Des 2026",
+    lat: -7.8014, lng: 110.3647,
+    lokasi: "Kawasan Titik Nol Kilometer / Prawirodirjan, Gondomanan",
+    ringkas: "Gas air mata sampai ke sekolah; 3 siswa dilarikan ke RS.",
+    detail: "Aliansi Mahasiswa Papua dan Front Rakyat Indonesia untuk West Papua berunjuk rasa; ratusan mahasiswa ikut serta. Massa berusaha menerobos Titik Nol yang sedang dipakai festival budaya. Polisi menembakkan dua kali gas air mata; asapnya masuk ke SMPN 2 Yogyakarta dan tiga siswa dibawa ke rumah sakit. Polda DIY menyampaikan permintaan maaf.",
+    tuntutan: [
+      "Hak menentukan nasib sendiri bagi bangsa West Papua",
+      "Cabut izin Proyek Strategis Nasional di Papua",
+      "Tarik militer organik dan non-organik dari Tanah Papua",
+      "Buka akses jurnalis nasional dan internasional",
+      "Bebaskan tahanan politik"
+    ]
+  },
+  {
+    nama: "Kendari, Sulawesi Tenggara",
+    status: "ricuh",
+    tanggal: "1 Des 2026",
+    lat: -3.9990, lng: 122.5165,
+    lokasi: "Bundaran Kantor Gubernur Sultra, Jl. Haluoleo, Kambu",
+    ringkas: "Bentrok; 13 polisi + 2 TNI luka; asrama Nduga dibakar (pemicu).",
+    detail: "Aliansi Mahasiswa Papua Kota Kendari berorasi memperingati 65 tahun deklarasi kemerdekaan Papua Barat. Aparat menyebut ada pengibaran Bintang Kejora berukuran kecil. Bentrokan pecah. Laporan media menyebut 13 aparat (11 Polri, 2 TNI) terluka, beberapa kritis. Insiden di Kendari ini kemudian memicu aksi solidaritas dan kerusuhan susulan di sejumlah kota di Papua pada 2 Desember, termasuk pembakaran asrama mahasiswa asal Nduga yang menjadi pemicu aksi di Manokwari."
+  },
+  {
+    nama: "Kota Sorong, Papua Barat Daya",
+    status: "ricuh",
+    tanggal: "1 Des 2026",
+    lat: -0.8790, lng: 131.2600,
+    lokasi: "9 titik pemalangan jalan di Kota Sorong",
+    ringkas: "9 ruas jalan dipalang; 5 polisi luka, 1 terkena panah.",
+    detail: "Sejak pukul 06.00 WIT, massa memalang sedikitnya sembilan ruas jalan di Kota Sorong, membakar ban, dan menumpuk material. Aparat yang mencoba membuka blokade mendapat perlawanan berupa pelemparan batu dan panah. Lima anggota Polri terluka, satu di antaranya terkena anak panah di kaki. Polisi melepaskan gas air mata untuk membubarkan massa."
+  },
+  {
+    nama: "Jakarta Pusat, DKI Jakarta",
+    status: "ricuh",
+    tanggal: "1 Des 2026",
+    lat: -6.1768, lng: 106.8228,
     lokasi: "Jl. Medan Merdeka Selatan, Gambir",
-    ringkas: "Ratusan massa; water cannon dikerahkan, massa lalu bubar.",
-    detail: "Ratusan mahasiswa Papua memperingati hari ulang tahun Tanah Papua. Sebagian massa mencoba menerobos barikade polisi, lalu terjadi saling lempar benda (botol, batu, kayu) dan polisi mengerahkan water cannon. Setelah membacakan pernyataan sikap, massa membubarkan diri. Tuntutan mencakup penentuan nasib sendiri, penolakan investasi dan militerisme, serta soal otonomi khusus, pendidikan, dan lapangan kerja."
+    ringkas: "Water cannon dikerahkan; massa membubarkan diri.",
+    detail: "Ratusan mahasiswa Papua memperingati hari ulang tahun Tanah Papua. Sebagian massa mencoba menerobos barikade polisi, lalu terjadi saling lempar benda (botol, batu, kayu) dan polisi mengerahkan water cannon. Setelah membacakan pernyataan sikap, massa membubarkan diri."
   },
   {
-    nama: "Kota Jayapura, Papua", status: "diamankan", lat: -2.5337, lng: 140.7180,
+    nama: "Kota Jayapura, Papua",
+    status: "diamankan",
+    tanggal: "1 Des 2026",
+    lat: -2.5337, lng: 140.7180,
     lokasi: "Depan Kantor Gubernur Papua",
-    ringkas: "Empat pemuda diamankan karena membawa Bintang Kejora.",
-    detail: "Menurut pemberitaan Cepos, empat pemuda diamankan setelah melintas di depan Kantor Gubernur sambil membawa bendera Bintang Kejora. Secara umum situasi Kota Jayapura dilaporkan kondusif."
+    ringkas: "4 pemuda diamankan karena membawa Bintang Kejora.",
+    detail: "Empat pemuda diamankan setelah melintas di depan Kantor Gubernur sambil membawa bendera Bintang Kejora. Secara umum situasi Kota Jayapura pada 1 Desember dilaporkan kondusif, sebelum kerusuhan besar terjadi dini hari berikutnya di Waena."
   },
   {
-    nama: "Nabire, Papua Tengah", status: "tertib", lat: -3.3667, lng: 135.4833,
+    nama: "Nabire, Papua Tengah",
+    status: "tertib",
+    tanggal: "1 Des 2026",
+    lat: -3.3667, lng: 135.4833,
     lokasi: "Kantor MRP / DPR Papua Tengah",
     ringkas: "Front Mahasiswa dan Rakyat Papua menuntut pengakuan sejarah.",
     detail: "Massa meminta pemerintah Indonesia dan masyarakat internasional mengakui peristiwa 1 Desember 1961. Koordinator aksi, Marius Petege, juga menyoroti Otonomi Khusus yang menurutnya belum menjawab aspirasi politik Papua. Aksi dilaporkan berlangsung aman."
-  },
-  {
-    nama: "Manokwari, Papua Barat", status: "tertib", lat: -0.8615, lng: 134.0620,
-    lokasi: "Kota Manokwari",
-    ringkas: "Dilaporkan berlangsung aman dan kondusif.",
-    detail: "Menurut keterangan anggota DPR RI Dapil Papua, Yan Mandenas, aksi di Manokwari berlangsung aman, tertib, dan kondusif. Detail lokasi aksi belum banyak dirinci media."
-  },
-  {
-    nama: "Timika, Mimika, Papua Tengah", status: "tertib", lat: -4.5460, lng: 136.8880,
-    lokasi: "Kota Timika",
-    ringkas: "Dilaporkan berlangsung aman dan kondusif.",
-    detail: "Menurut keterangan yang sama, aksi di Mimika berlangsung aman. Detail lokasi aksi belum banyak dirinci media."
   }
 ];
 
-const map = L.map("map", { scrollWheelZoom: true }).setView([-2.8, 124], 5);
-L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
-  maxZoom: 18, attribution: "© OpenStreetMap contributors"
-}).addTo(map);
+const map = L.map("map", { scrollWheelZoom: true }).setView([-3.2, 128], 5);
+
+// === 卫星影像底图（Esri World Imagery）===
+L.tileLayer(
+  "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}",
+  {
+    maxZoom: 18,
+    attribution: "© Esri, Maxar, Earthstar Geographics, GIS User Community"
+  }
+).addTo(map);
 
 function pinIcon(color) {
   return L.divIcon({
     className: "",
     html: '<div class="pin" style="background:' + color + '"><i></i></div>',
-    iconSize: [22, 22], iconAnchor: [11, 22], popupAnchor: [0, -20]
+    iconSize: [22, 22],
+    iconAnchor: [11, 22],
+    popupAnchor: [0, -20]
   });
 }
 
 function popupHtml(d) {
   const st = STATUS[d.status];
-  let h = '<div class="popup"><span class="tag" style="background:' + st.color + '">' + st.label + '</span>';
-  h += '<h3>' + d.nama + '</h3><small>' + d.lokasi + '</small><p>' + d.detail + '</p>';
+  let h = '<div class="popup">';
+  h += '<span class="tag" style="background:' + st.color + '">' + st.label + '</span>';
+  h += '<h3>' + d.nama + '</h3>';
+  h += '<div class="date-line">' + (d.tanggal || "1 Des 2026") + ' · ' + d.lokasi + '</div>';
+  h += '<p>' + d.detail + '</p>';
   if (d.tuntutan) {
     h += '<small><b>Tuntutan yang disuarakan:</b></small><ul>';
     d.tuntutan.forEach(t => { h += '<li>' + t + '</li>'; });
@@ -172,8 +407,10 @@ function popupHtml(d) {
 
 const markers = [];
 DATA.forEach((d, i) => {
-  const m = L.marker([d.lat, d.lng], { icon: pinIcon(STATUS[d.status].color), title: d.nama })
-             .bindPopup(popupHtml(d), { maxWidth: 320 });
+  const m = L.marker([d.lat, d.lng], {
+    icon: pinIcon(STATUS[d.status].color),
+    title: d.nama
+  }).bindPopup(popupHtml(d), { maxWidth: 340 });
   markers.push(m);
 });
 
@@ -183,23 +420,42 @@ function render() {
   const list = document.getElementById("list");
   list.innerHTML = "";
   const bounds = [];
+
   DATA.forEach((d, i) => {
     const show = filter === "semua" || d.status === filter;
-    if (show) { markers[i].addTo(map); bounds.push([d.lat, d.lng]); } else { map.removeLayer(markers[i]); }
+    if (show) {
+      markers[i].addTo(map);
+      bounds.push([d.lat, d.lng]);
+    } else {
+      map.removeLayer(markers[i]);
+    }
     if (!show) return;
+
     const el = document.createElement("div");
     el.className = "item";
-    el.innerHTML = '<strong><span class="dot" style="background:' + STATUS[d.status].color + '"></span>' +
-                   d.nama + '</strong><span class="s">' + d.ringkas + '</span>';
-    el.onclick = () => { map.flyTo([d.lat, d.lng], 10, { duration: 1 }); setTimeout(() => markers[i].openPopup(), 900); };
+    const dateLabel = d.tanggal ? d.tanggal.replace("2026", "").trim() : "1 Des";
+    el.innerHTML =
+      '<strong><span class="dot" style="background:' + STATUS[d.status].color + '"></span>' +
+      d.nama +
+      '<span class="date-badge">' + dateLabel + '</span></strong>' +
+      '<span class="s">' + d.ringkas + '</span>';
+    el.onclick = () => {
+      map.flyTo([d.lat, d.lng], 10, { duration: 1 });
+      setTimeout(() => markers[i].openPopup(), 900);
+    };
     list.appendChild(el);
   });
-  if (bounds.length) map.fitBounds(bounds, { padding: [50, 50], maxZoom: 7 });
+
+  if (bounds.length) {
+    map.fitBounds(bounds, { padding: [50, 50], maxZoom: 7 });
+  }
 }
 
 function buildFilters() {
   const box = document.getElementById("filters");
-  const opts = [["semua", "Semua", "#888"]].concat(Object.keys(STATUS).map(k => [k, STATUS[k].label, STATUS[k].color]));
+  const opts = [["semua", "Semua", "#888"]].concat(
+    Object.keys(STATUS).map(k => [k, STATUS[k].label, STATUS[k].color])
+  );
   opts.forEach(o => {
     const b = document.createElement("button");
     b.className = "chip" + (o[0] === filter ? " active" : "");
@@ -214,9 +470,15 @@ function buildFilters() {
   });
 }
 
+// statistik
 document.getElementById("sTotal").textContent = DATA.length;
-document.getElementById("sRicuh").textContent = DATA.filter(d => d.status === "ricuh").length;
-document.getElementById("sTertib").textContent = DATA.filter(d => d.status === "tertib").length;
+document.getElementById("sRicuh").textContent = DATA.filter(
+  d => d.status === "ricuh" || d.status === "rusuh"
+).length;
+document.getElementById("sTertib").textContent = DATA.filter(
+  d => d.status === "tertib"
+).length;
+
 buildFilters();
 render();
 </script>
