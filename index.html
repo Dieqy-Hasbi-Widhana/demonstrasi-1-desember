@@ -41,31 +41,62 @@
     font-size:.9rem;
     line-height:1.55;
   }
+
+  /* ===== STAT CARDS — redesigned ===== */
   .stats {
-    display:flex;
-    gap:10px;
-    flex-wrap:wrap;
+    display:grid;
+    grid-template-columns:repeat(auto-fit, minmax(150px, 1fr));
+    gap:12px;
     max-width:1200px;
-    margin:12px auto 0;
+    margin:16px auto 0;
     padding:0 20px;
   }
   .stat {
-    background:var(--card);
+    position:relative;
+    background:linear-gradient(145deg, #1c1c20, #141417);
     border:1px solid var(--line);
-    border-radius:10px;
-    padding:8px 14px;
-    font-size:.85rem;
+    border-radius:14px;
+    padding:16px 18px;
+    overflow:hidden;
+    transition:transform .2s, border-color .2s;
+  }
+  .stat:hover {
+    transform:translateY(-2px);
+    border-color:#3a3a40;
+  }
+  .stat::before {
+    content:"";
+    position:absolute;
+    top:0; left:0; right:0;
+    height:3px;
+    background:linear-gradient(90deg, var(--red), var(--amber));
+    opacity:.85;
+  }
+  .stat .stat-label {
+    font-size:.72rem;
+    text-transform:uppercase;
+    letter-spacing:.08em;
     color:var(--muted);
+    margin-bottom:6px;
+    font-weight:600;
   }
-  .stat b {
-    display:block;
-    font-size:1.35rem;
-    color:var(--text);
+  .stat .stat-value {
+    font-size:2rem;
+    font-weight:800;
+    line-height:1;
+    font-variant-numeric:tabular-nums;
+    letter-spacing:-0.02em;
   }
-  .stat.highlight b { color:var(--red-bright); }
+  .stat .stat-value.highlight { color:var(--red-bright); }
+  .stat .stat-sub {
+    font-size:.7rem;
+    color:var(--muted);
+    margin-top:4px;
+  }
+
   .filters {
     max-width:1200px;
-    margin:12px auto 0;
+    margin:14px auto 0;
     padding:0 20px;
     display:flex;
     gap:8px;
@@ -229,19 +260,143 @@
     line-height: 1.4;
   }
   .media-link:hover { color: #f0a090; text-decoration: underline; }
+
+  /* ===== REFERENCE PANEL (bawah) ===== */
+  .reference-panel {
+    max-width:1200px;
+    margin:30px auto 0;
+    padding:0 20px;
+  }
+  .reference-panel h2 {
+    font-size:1.15rem;
+    color:#f0c0b0;
+    margin:0 0 6px;
+    letter-spacing:.3px;
+  }
+  .reference-panel .ref-intro {
+    color:var(--muted);
+    font-size:.82rem;
+    line-height:1.55;
+    margin:0 0 16px;
+  }
+  .ref-grid {
+    display:grid;
+    grid-template-columns:repeat(auto-fit, minmax(280px, 1fr));
+    gap:12px;
+  }
+  .ref-card {
+    background:var(--card);
+    border:1px solid var(--line);
+    border-radius:12px;
+    padding:14px 16px;
+  }
+  .ref-card h3 {
+    font-size:.88rem;
+    margin:0 0 10px;
+    color:#e8c0b0;
+    display:flex;
+    align-items:center;
+    gap:6px;
+  }
+  .ref-card h3 .year-badge {
+    font-size:.7rem;
+    background:#2a1a18;
+    color:#c08070;
+    padding:1px 8px;
+    border-radius:999px;
+    font-weight:600;
+  }
+  .ref-card table {
+    width:100%;
+    border-collapse:collapse;
+    font-size:.78rem;
+  }
+  .ref-card table th {
+    text-align:left;
+    color:var(--muted);
+    font-weight:600;
+    font-size:.68rem;
+    text-transform:uppercase;
+    letter-spacing:.05em;
+    padding:4px 6px 4px 0;
+    border-bottom:1px solid var(--line);
+  }
+  .ref-card table td {
+    padding:5px 6px 5px 0;
+    border-bottom:1px solid #222226;
+    color:var(--text);
+    line-height:1.35;
+  }
+  .ref-card table tr:last-child td { border-bottom:none; }
+  .ref-card table td.num {
+    text-align:right;
+    font-variant-numeric:tabular-nums;
+    font-weight:700;
+    color:#e8b0a0;
+    white-space:nowrap;
+  }
+  .ref-card .ref-note {
+    font-size:.68rem;
+    color:var(--muted);
+    margin-top:8px;
+    line-height:1.45;
+  }
+
+  /* ===== FOOTER + FIRE EFFECT ===== */
   footer {
     max-width:1200px;
-    margin:0 auto 30px;
-    padding:0 20px;
+    margin:30px auto 0;
+    padding:0 20px 120px;
     font-size:.78rem;
     color:var(--muted);
     line-height:1.6;
+    position:relative;
   }
   footer a { color:inherit; }
+
+  .fire-wrap {
+    position:relative;
+    width:100%;
+    height:90px;
+    margin-top:-40px;
+    overflow:hidden;
+    pointer-events:none;
+    z-index:1;
+  }
+  .flame {
+    position:absolute;
+    bottom:0;
+    width:60px;
+    height:80px;
+    background:radial-gradient(ellipse at 50% 100%, #ff6b1a 0%, #e63900 35%, transparent 72%);
+    border-radius:50% 50% 40% 40%;
+    filter:blur(6px);
+    opacity:.75;
+    animation:flicker 1.4s ease-in-out infinite alternate;
+    transform-origin:50% 100%;
+  }
+  .flame:nth-child(1) { left:5%;  animation-delay:0s;    height:70px; }
+  .flame:nth-child(2) { left:18%; animation-delay:.25s;  height:90px; width:70px; }
+  .flame:nth-child(3) { left:33%; animation-delay:.1s;   height:60px; }
+  .flame:nth-child(4) { left:48%; animation-delay:.4s;   height:100px; width:80px; }
+  .flame:nth-child(5) { left:63%; animation-delay:.15s;  height:75px; }
+  .flame:nth-child(6) { left:78%; animation-delay:.35s;  height:95px; width:70px; }
+  .flame:nth-child(7) { left:90%; animation-delay:.05s;  height:65px; }
+  .flame:nth-child(8) { left:25%; animation-delay:.5s;   height:55px; width:50px; }
+  .flame:nth-child(9) { left:70%; animation-delay:.2s;   height:50px; width:50px; }
+
+  @keyframes flicker {
+    0%   { transform:scaleY(1)    scaleX(1)    translateY(0);    opacity:.7; }
+    50%  { transform:scaleY(1.18) scaleX(.92)  translateY(-6px); opacity:.95; }
+    100% { transform:scaleY(.9)   scaleX(1.08) translateY(2px);  opacity:.65; }
+  }
+
   @media (max-width:860px) {
     main { grid-template-columns:1fr; }
     #map { height:480px; }
     #list { height:auto; max-height:360px; }
+    .stats { grid-template-columns:repeat(3, 1fr); }
+    .stat .stat-value { font-size:1.5rem; }
   }
 </style>
 </head>
@@ -256,10 +411,23 @@
   </p>
 </header>
 
+<!-- ===== STAT CARDS BARU ===== -->
 <div class="stats">
-  <div class="stat highlight"><b id="sTotal">0</b>lokasi tercatat</div>
-  <div class="stat highlight"><b id="sRicuh">0</b>berujung ricuh / rusuh</div>
-  <div class="stat"><b id="sTertib">0</b>dilaporkan tertib</div>
+  <div class="stat">
+    <div class="stat-label">Lokasi Tercatat</div>
+    <div class="stat-value" id="sTotal">0</div>
+    <div class="stat-sub">titik aksi &amp; kerusuhan</div>
+  </div>
+  <div class="stat">
+    <div class="stat-label">Berujung Ricuh</div>
+    <div class="stat-value highlight" id="sRicuh">0</div>
+    <div class="stat-sub">bentrok / pembakaran</div>
+  </div>
+  <div class="stat">
+    <div class="stat-label">Penangkapan</div>
+    <div class="stat-value" id="sTertib">0</div>
+    <div class="stat-sub">lokasi dengan penangkapan</div>
+  </div>
 </div>
 
 <div class="filters" id="filters"></div>
@@ -268,6 +436,112 @@
   <div id="map"></div>
   <div id="list"></div>
 </main>
+
+<!-- ===== PANEL REFERENSI 2019–2026 ===== -->
+<section class="reference-panel">
+  <h2>Referensi: Aksi 1 Desember 2019–2026</h2>
+  <p class="ref-intro">
+    Rekap jumlah korban, penangkapan, dan dampak dari aksi peringatan 1 Desember di berbagai kota
+    sepanjang 2019–2026. Angka bersumber dari laporan media, LBH, Amnesty International, TAPOL,
+    dan Papuans Behind Bars. Beberapa tahun tidak memiliki data lengkap karena keterbatasan peliputan.
+  </p>
+
+  <div class="ref-grid">
+
+    <div class="ref-card">
+      <h3>2019 <span class="year-badge">1 Des</span></h3>
+      <table>
+        <tr><th>Keterangan</th><th style="text-align:right">Jumlah</th></tr>
+        <tr><td>Ditangkap / jadi tersangka makar</td><td class="num">34</td></tr>
+        <tr><td>Simpatisan TPNPB ditangkap</td><td class="num">20</td></tr>
+        <tr><td>Korban tewas (Fakfak)</td><td class="num">1</td></tr>
+        <tr><td>Aktivis ditahan sejak Agustus</td><td class="num">22</td></tr>
+      </table>
+      <div class="ref-note">Polisi menangkap puluhan orang terkait peringatan 1 Desember 2019; 34 di antaranya dijerat pasal makar[reference:0].</div>
+    </div>
+
+    <div class="ref-card">
+      <h3>2020 <span class="year-badge">1 Des</span></h3>
+      <table>
+        <tr><th>Keterangan</th><th style="text-align:right">Jumlah</th></tr>
+        <tr><td>Ditangkap (Sulsel)</td><td class="num">15</td></tr>
+        <tr><td>Ditangkap (Merauke, 13 Des)</td><td class="num">14</td></tr>
+        <tr><td>Penangkapan sepanjang 2020</td><td class="num">43</td></tr>
+      </table>
+      <div class="ref-note">Aksi di Ternate dibubarkan tanpa penangkapan; penangkapan massal terjadi di Makassar dan Merauke[reference:1].</div>
+    </div>
+
+    <div class="ref-card">
+      <h3>2021 <span class="year-badge">1 Des</span></h3>
+      <table>
+        <tr><th>Keterangan</th><th style="text-align:right">Jumlah</th></tr>
+        <tr><td>Ditangkap (LBH Papua)</td><td class="num">26</td></tr>
+        <tr><td>Ditangkap setelah video viral</td><td class="num">19</td></tr>
+        <tr><td>Pemuda pengibar Bintang Kejora</td><td class="num">8</td></tr>
+      </table>
+      <div class="ref-note">Sedikitnya 26 warga ditangkap saat memperingati 60 tahun deklarasi 1 Desember; 8 pemuda di Jayapura jadi tersangka makar[reference:2].</div>
+    </div>
+
+    <div class="ref-card">
+      <h3>2022 <span class="year-badge">1 Des</span></h3>
+      <table>
+        <tr><th>Keterangan</th><th style="text-align:right">Jumlah</th></tr>
+        <tr><td>Ditangkap (rangkaian aksi)</td><td class="num">25</td></tr>
+        <tr><td>Luka-luka</td><td class="num">16</td></tr>
+        <tr><td>Dijerat pasal makar</td><td class="num">3</td></tr>
+        <tr><td>Ditangkap (Ternate)</td><td class="num">8</td></tr>
+      </table>
+      <div class="ref-note">Amnesty International mencatat setidaknya 25 penangkapan dan 16 luka dalam rangkaian aksi 1 Desember 2022[reference:3].</div>
+    </div>
+
+    <div class="ref-card">
+      <h3>2023 <span class="year-badge">1 Des</span></h3>
+      <table>
+        <tr><th>Keterangan</th><th style="text-align:right">Jumlah</th></tr>
+        <tr><td>Ditangkap (Nabire)</td><td class="num">21</td></tr>
+        <tr><td>Dibubarkan paksa (Kupang)</td><td class="num">22</td></tr>
+        <tr><td>Tewas ditembak (KKB, Sorong Selatan)</td><td class="num">1</td></tr>
+      </table>
+      <div class="ref-note">Di Nabire polisi menangkap 21 demonstran; di Kupang 22 mahasiswa dibubarkan paksa ormas[reference:4].</div>
+    </div>
+
+    <div class="ref-card">
+      <h3>2024 <span class="year-badge">1 Des</span></h3>
+      <table>
+        <tr><th>Keterangan</th><th style="text-align:right">Jumlah</th></tr>
+        <tr><td>Ditangkap (Yogyakarta)</td><td class="num">1+</td></tr>
+        <tr><td>Ditangkap (Makassar)</td><td class="num">3</td></tr>
+        <tr><td>Ditangkap (Nabire, 1 Des)</td><td class="num">11</td></tr>
+        <tr><td>Ditangkap (Jayapura, aksi solo)</td><td class="num">1</td></tr>
+      </table>
+      <div class="ref-note">YLBHI mencatat penangkapan di beberapa kota; di Nabire 11 mahasiswa ditangkap tanpa surat perintah[reference:5].</div>
+    </div>
+
+    <div class="ref-card">
+      <h3>2025 <span class="year-badge">1 Des</span></h3>
+      <table>
+        <tr><th>Keterangan</th><th style="text-align:right">Jumlah</th></tr>
+        <tr><td>Data terverifikasi</td><td class="num">—</td></tr>
+      </table>
+      <div class="ref-note">Tidak ditemukan laporan rinci korban/penangkapan spesifik 1 Desember 2025 dalam sumber yang tersedia.</div>
+    </div>
+
+    <div class="ref-card">
+      <h3>2026 <span class="year-badge">1–2 Des</span></h3>
+      <table>
+        <tr><th>Keterangan</th><th style="text-align:right">Jumlah</th></tr>
+        <tr><td>Tewas (Jayapura, 2 Des)</td><td class="num">6</td></tr>
+        <tr><td>Luka (Makassar)</td><td class="num">13</td></tr>
+        <tr><td>Luka aparat (Kendari)</td><td class="num">13</td></tr>
+        <tr><td>Ditangkap (Kendari)</td><td class="num">50</td></tr>
+        <tr><td>Luka aparat (Sorong, 1 Des)</td><td class="num">5</td></tr>
+        <tr><td>Mobil dibakar (Sorong, 2 Des)</td><td class="num">4</td></tr>
+      </table>
+      <div class="ref-note">Kerusuhan 2 Des di Jayapura menewaskan 6 orang; di Kendari 50 mahasiswa ditangkap dan 10 kritis[reference:6][reference:7].</div>
+    </div>
+
+  </div>
+</section>
 
 <footer>
   <strong>Catatan:</strong> Koordinat bersifat perkiraan titik aksi/kejadian, bukan lokasi presisi.
@@ -278,12 +552,19 @@
   Citra satelit © Esri, Maxar, Earthstar Geographics.
 </footer>
 
+<!-- ===== EFEK API ===== -->
+<div class="fire-wrap" aria-hidden="true">
+  <div class="flame"></div><div class="flame"></div><div class="flame"></div>
+  <div class="flame"></div><div class="flame"></div><div class="flame"></div>
+  <div class="flame"></div><div class="flame"></div><div class="flame"></div>
+</div>
+
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
 <script>
 const STATUS = {
   rusuh:     { label: "Kerusuhan / pembakaran", color: "#c0392b" },
   ricuh:     { label: "Bentrok / gas air mata",  color: "#e74c3c" },
-  diamankan: { label: "Pengamanan / penangkapan", color: "#d4831a" },
+  diamankan: { label: "Penangkapan",             color: "#d4831a" },
   tertib:    { label: "Dilaporkan tertib",        color: "#27ae60" }
 };
 
@@ -295,7 +576,7 @@ const DATA = [
     lat: -2.5900, lng: 140.6600,
     lokasi: "Perumnas 3 Waena, Distrik Heram",
     ringkas: "6 tewas, ruko & rumah dibakar, massa blokade jalan.",
-    detail: "Kericuhan terjadi sekitar pukul 01.00–02.00 WIT. Sekelompok massa memblokade jalan, membakar ban, lalu membakar sejumlah rumah dan ruko di Perumnas 3 Waena. Lima warga sipil dan satu anggota Polri (AKP Freddy Nixon Jouluis Simatauw) tewas. Tiga korban adalah satu keluarga penjual mie ayam yang terjebak di dalam kios yang dibakar. Dua korban lain ditemukan tewas dengan luka akibat penganiayaan. Situasi dilaporkan telah dikendalikan pada pagi hari, tetapi kawasan TKP belum dapat dilalui kendaraan saat penyelidikan berlangsung.",
+    detail: "Kericuhan terjadi sekitar pukul 01.00–02.00 WIT. Sekelompok massa memblokade jalan, membakar ban, lalu membakar sejumlah rumah dan ruko di Perumnas 3 Waena. Lima warga sipil dan satu anggota Polri tewas. Tiga korban adalah satu keluarga penjual mie ayam yang terjebak di dalam kios yang dibakar. Situasi dilaporkan telah dikendalikan pada pagi hari.",
     media: [
       { label: "RRI: 6 Meninggal, Ruko Dibakar", url: "https://rri.co.id/jayapura/regional/2947192/kerusuhan-di-waena-akibatkan-6-meninggal-dan-sejumlah-ruko-dibakar", type: "berita" },
       { label: "Kompas: 6 Tewas Termasuk Polri", url: "https://regional.kompas.com/read/2026/12/02/090748878/kericuhan-disertai-pembakaran-di-jayapura-6-orang-tewas-termasuk-1-anggota", type: "berita" },
@@ -309,7 +590,7 @@ const DATA = [
     lat: -0.8615, lng: 134.0620,
     lokasi: "Kawasan Amban & beberapa ruas jalan kota",
     ringkas: "Polsek Amban terbakar, jalan dilumpuhkan massa.",
-    detail: "Aksi massa melumpuhkan sejumlah ruas jalan di Kota Manokwari pada 2 Desember 2026. Bangunan Polsek Amban dilaporkan terbakar. Aksi ini dipicu oleh insiden pembakaran asrama mahasiswa asal Kabupaten Nduga di Kendari. Gubernur Papua Barat dan Kapolda setempat menyerukan warga menahan diri. Polda Papua Barat menyiagakan personel gabungan untuk mengendalikan situasi.",
+    detail: "Aksi massa melumpuhkan sejumlah ruas jalan di Kota Manokwari pada 2 Desember 2026. Bangunan Polsek Amban dilaporkan terbakar. Aksi ini dipicu oleh insiden pembakaran asrama mahasiswa asal Kabupaten Nduga di Kendari. Polda Papua Barat menyiagakan personel gabungan untuk mengendalikan situasi.",
     media: [
       { label: "Kompas: Gubernur Minta Tindak Tegas", url: "https://www.kompas.com/", type: "berita" },
       { label: "Tribun: Polsek Amban Terbakar", url: "https://www.tribunnews.com/", type: "video" }
@@ -335,7 +616,7 @@ const DATA = [
     lat: -4.5460, lng: 136.8880,
     lokasi: "Bundaran Eme Neme Yauware (ENY), Jl. Budi Utomo",
     ringkas: "Bakar ban di bundaran; protes insiden Kendari.",
-    detail: "Sekelompok warga membakar ban bekas di Bundaran ENY, Timika, pada 2 Desember 2026 dini hari. Aksi ini merupakan bentuk protes atas insiden penyerangan dan bentrokan yang melibatkan mahasiswa Papua di Kendari. Wakapolres Mimika turun langsung melakukan pendekatan persuasif. Petugas Damkar memadamkan api sekitar pukul 02.49 WIT, dan massa kemudian membubarkan diri.",
+    detail: "Sekelompok warga membakar ban bekas di Bundaran ENY, Timika, pada 2 Desember 2026 dini hari. Aksi ini merupakan bentuk protes atas insiden penyerangan dan bentrokan yang melibatkan mahasiswa Papua di Kendari. Petugas Damkar memadamkan api sekitar pukul 02.49 WIT, dan massa kemudian membubarkan diri.",
     media: [
       { label: "Seputarpapua: Bakar Ban di ENY", url: "https://seputarpapua.com/", type: "berita" },
       { label: "RRI: Aksi Damai KNPB", url: "https://rri.co.id/", type: "berita" }
@@ -348,7 +629,7 @@ const DATA = [
     lat: -5.1585, lng: 119.4140,
     lokasi: "Depan Asrama Mahasiswa Papua, Jl. Lanto Daeng Pasewang",
     ringkas: "Bentrok dengan polisi; 2 polisi & 11 mahasiswa luka.",
-    detail: "Aksi mahasiswa Papua di depan asrama berujung ricuh saat massa hendak long march ke Monumen Mandala. Sekelompok orang yang mengaku dari ormas melempari mahasiswa, disusul lemparan batu dan tembakan gas air mata. Dilaporkan 2 polisi dan 11 mahasiswa terluka (4 luka berat). LBH menyebut ada kelompok aksi tandingan, dan mahasiswa menuding polisi membiarkan ormas memprovokasi.",
+    detail: "Aksi mahasiswa Papua di depan asrama berujung ricuh saat massa hendak long march ke Monumen Mandala. Sekelompok orang yang mengaku dari ormas melempari mahasiswa, disusul lemparan batu dan tembakan gas air mata. Dilaporkan 2 polisi dan 11 mahasiswa terluka (4 luka berat).",
     media: [
       { label: "Tribun Timur: Bentrok di Asrama", url: "https://makassar.tribunnews.com/", type: "video" },
       { label: "Kompas: 2 Polisi & 11 Mahasiswa Luka", url: "https://www.kompas.com/", type: "berita" },
@@ -362,7 +643,7 @@ const DATA = [
     lat: -7.8014, lng: 110.3647,
     lokasi: "Kawasan Titik Nol Kilometer / Prawirodirjan, Gondomanan",
     ringkas: "Gas air mata sampai ke sekolah; 3 siswa dilarikan ke RS.",
-    detail: "Aliansi Mahasiswa Papua dan Front Rakyat Indonesia untuk West Papua berunjuk rasa; ratusan mahasiswa ikut serta. Massa berusaha menerobos Titik Nol yang sedang dipakai festival budaya. Polisi menembakkan dua kali gas air mata; asapnya masuk ke SMPN 2 Yogyakarta dan tiga siswa dibawa ke rumah sakit. Polda DIY menyampaikan permintaan maaf.",
+    detail: "Aliansi Mahasiswa Papua dan Front Rakyat Indonesia untuk West Papua berunjuk rasa; ratusan mahasiswa ikut serta. Massa berusaha menerobos Titik Nol yang sedang dipakai festival budaya. Polisi menembakkan dua kali gas air mata; asapnya masuk ke SMPN 2 Yogyakarta dan tiga siswa dibawa ke rumah sakit.",
     tuntutan: [
       "Hak menentukan nasib sendiri bagi bangsa West Papua",
       "Cabut izin Proyek Strategis Nasional di Papua",
@@ -382,11 +663,11 @@ const DATA = [
     tanggal: "1 Des 2026",
     lat: -3.9990, lng: 122.5165,
     lokasi: "Bundaran Kantor Gubernur Sultra, Jl. Haluoleo, Kambu",
-    ringkas: "Bentrok; 13 polisi + 2 TNI luka; asrama Nduga dibakar (pemicu).",
-    detail: "Aliansi Mahasiswa Papua Kota Kendari berorasi memperingati 65 tahun deklarasi kemerdekaan Papua Barat. Aparat menyebut ada pengibaran Bintang Kejora berukuran kecil. Bentrokan pecah. Laporan media menyebut 13 aparat (11 Polri, 2 TNI) terluka, beberapa kritis. Insiden di Kendari ini kemudian memicu aksi solidaritas dan kerusuhan susulan di sejumlah kota di Papua pada 2 Desember, termasuk pembakaran asrama mahasiswa asal Nduga yang menjadi pemicu aksi di Manokwari.",
+    ringkas: "Bentrok; 13 aparat luka; 50 mahasiswa ditangkap.",
+    detail: "Aliansi Mahasiswa Papua Kota Kendari berorasi memperingati 65 tahun deklarasi kemerdekaan Papua Barat. Aparat menyebut ada pengibaran Bintang Kejora berukuran kecil. Bentrokan pecah. Laporan media menyebut 13 aparat (11 Polri, 2 TNI) terluka. Polda Sultra menangkap 50 mahasiswa Papua, 10 di antaranya kritis dan dirawat di ICU. Insiden ini memicu aksi solidaritas dan kerusuhan susulan di sejumlah kota di Papua pada 2 Desember.",
     media: [
       { label: "ANTARA: Bentrok di Bundaran Gubernur", url: "https://www.antaranews.com/", type: "berita" },
-      { label: "RRI: 13 Aparat Luka", url: "https://rri.co.id/", type: "berita" },
+      { label: "Suara: 50 Ditangkap, 10 Kritis", url: "https://www.suara.com/", type: "berita" },
       { label: "detik: Asrama Nduga Dibakar", url: "https://www.detik.com/", type: "berita" },
       { label: "Tribun Video: Situasi Kendari", url: "https://www.tribunvideo.com/", type: "video" }
     ]
@@ -409,10 +690,10 @@ const DATA = [
     tanggal: "1 Des 2026",
     lat: -2.5337, lng: 140.7180,
     lokasi: "Depan Kantor Gubernur Papua",
-    ringkas: "4 pemuda diamankan karena membawa Bintang Kejora.",
-    detail: "Empat pemuda diamankan setelah melintas di depan Kantor Gubernur sambil membawa bendera Bintang Kejora. Secara umum situasi Kota Jayapura pada 1 Desember dilaporkan kondusif, sebelum kerusuhan besar terjadi dini hari berikutnya di Waena.",
+    ringkas: "4 pemuda ditangkap karena membawa Bintang Kejora.",
+    detail: "Empat pemuda ditangkap setelah melintas di depan Kantor Gubernur sambil membawa bendera Bintang Kejora. Secara umum situasi Kota Jayapura pada 1 Desember dilaporkan kondusif, sebelum kerusuhan besar terjadi dini hari berikutnya di Waena.",
     media: [
-      { label: "Cepos Online: 4 Pemuda Diamankan", url: "https://ceposonline.com/", type: "berita" }
+      { label: "Cepos Online: 4 Pemuda Ditangkap", url: "https://ceposonline.com/", type: "berita" }
     ]
   },
   {
@@ -547,12 +828,13 @@ function buildFilters() {
   });
 }
 
+// statistik — kartu baru
 document.getElementById("sTotal").textContent = DATA.length;
 document.getElementById("sRicuh").textContent = DATA.filter(
   d => d.status === "ricuh" || d.status === "rusuh"
 ).length;
 document.getElementById("sTertib").textContent = DATA.filter(
-  d => d.status === "tertib"
+  d => d.status === "diamankan"
 ).length;
 
 buildFilters();
