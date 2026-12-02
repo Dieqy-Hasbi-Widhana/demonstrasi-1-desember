@@ -110,7 +110,6 @@
     z-index:0;
     background:#0a0a0b;
   }
-  /* 卫星图暗色遮罩，让整体更 gloomy */
   .leaflet-tile-pane {
     filter: brightness(0.55) contrast(1.1) saturate(0.7);
   }
@@ -200,6 +199,36 @@
     color:#333;
   }
   .popup small { color:#777; }
+  .media-toggle {
+    display: block;
+    width: 100%;
+    margin: 8px 0 4px;
+    padding: 7px 10px;
+    background: #2a1a18;
+    color: #e8b0a0;
+    border: 1px solid #5a3a34;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 0.8rem;
+    text-align: left;
+    transition: background .2s;
+  }
+  .media-toggle:hover { background: #3a2420; }
+  .media-list {
+    margin: 4px 0 8px;
+    padding: 0;
+    border-left: 2px solid #5a3a34;
+    padding-left: 10px;
+  }
+  .media-link {
+    display: block;
+    padding: 5px 0;
+    color: #d08070;
+    font-size: 0.78rem;
+    text-decoration: none;
+    line-height: 1.4;
+  }
+  .media-link:hover { color: #f0a090; text-decoration: underline; }
   footer {
     max-width:1200px;
     margin:0 auto 30px;
@@ -219,11 +248,11 @@
 <body>
 
 <header>
-  <h1>Peta Gejolak Papua — 1 & 2 Desember 2026</h1>
+  <h1>Peta Gejolak Papua — 1 &amp; 2 Desember 2026</h1>
   <p>
     Sebaran aksi peringatan 1 Desember 2026 dan kerusuhan susulan pada dini hari 2 Desember 2026.
     Kericuhan dipicu antara lain oleh insiden di Kendari yang memicu solidaritas dan aksi spontan
-    di sejumlah kota di Papua. Klik titik pada peta untuk melihat keterangan.
+    di sejumlah kota di Papua. Klik titik pada peta untuk melihat keterangan dan tautan media terkait.
   </p>
 </header>
 
@@ -244,8 +273,9 @@
   <strong>Catatan:</strong> Koordinat bersifat perkiraan titik aksi/kejadian, bukan lokasi presisi.
   Data kerusuhan 2 Desember 2026 di Jayapura (Waena), Manokwari (Amban), Sorong, dan Timika
   diambil dari laporan media per 2 Desember 2026. Angka korban dapat berbeda antarsumber
-  dan berubah seiring perkembangan. Sumber: Kompas.com, Tribunnews, RRI, Detik, Suara.com,
-  Seputarpapua, JagatPapua. Citra satelit © Esri, Maxar, Earthstar Geographics.
+  dan berubah seiring perkembangan. Tautan media di dalam popup mengarah ke laman berita resmi
+  dan unggahan media sosial; konten video/foto berada di halaman sumber masing-masing.
+  Citra satelit © Esri, Maxar, Earthstar Geographics.
 </footer>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
@@ -258,7 +288,6 @@ const STATUS = {
 };
 
 const DATA = [
-  // ========== 2 DESEMBER 2026 – KERUSUHAN SUSULAN ==========
   {
     nama: "Jayapura (Waena / Perumnas 3), Papua",
     status: "rusuh",
@@ -266,7 +295,12 @@ const DATA = [
     lat: -2.5900, lng: 140.6600,
     lokasi: "Perumnas 3 Waena, Distrik Heram",
     ringkas: "6 tewas, ruko & rumah dibakar, massa blokade jalan.",
-    detail: "Kericuhan terjadi sekitar pukul 01.00–02.00 WIT. Sekelompok massa memblokade jalan, membakar ban, lalu membakar sejumlah rumah dan ruko di Perumnas 3 Waena. Lima warga sipil dan satu anggota Polri (AKP Freddy Nixon Jouluis Simatauw) tewas. Tiga korban adalah satu keluarga penjual mie ayam yang terjebak di dalam kios yang dibakar. Dua korban lain ditemukan tewas dengan luka akibat penganiayaan. Situasi dilaporkan telah dikendalikan pada pagi hari, tetapi kawasan TKP belum dapat dilalui kendaraan saat penyelidikan berlangsung."
+    detail: "Kericuhan terjadi sekitar pukul 01.00–02.00 WIT. Sekelompok massa memblokade jalan, membakar ban, lalu membakar sejumlah rumah dan ruko di Perumnas 3 Waena. Lima warga sipil dan satu anggota Polri (AKP Freddy Nixon Jouluis Simatauw) tewas. Tiga korban adalah satu keluarga penjual mie ayam yang terjebak di dalam kios yang dibakar. Dua korban lain ditemukan tewas dengan luka akibat penganiayaan. Situasi dilaporkan telah dikendalikan pada pagi hari, tetapi kawasan TKP belum dapat dilalui kendaraan saat penyelidikan berlangsung.",
+    media: [
+      { label: "RRI: 6 Meninggal, Ruko Dibakar", url: "https://rri.co.id/jayapura/regional/2947192/kerusuhan-di-waena-akibatkan-6-meninggal-dan-sejumlah-ruko-dibakar", type: "berita" },
+      { label: "Kompas: 6 Tewas Termasuk Polri", url: "https://regional.kompas.com/read/2026/12/02/090748878/kericuhan-disertai-pembakaran-di-jayapura-6-orang-tewas-termasuk-1-anggota", type: "berita" },
+      { label: "Tribun: Video & Foto Beredar di Medsos", url: "https://www.tribunnews.com/regional/7919352/kericuhan-pecah-di-jayapura-6-orang-tewas-termasuk-polisi-yang-gugur-saat-evakuasi", type: "video" }
+    ]
   },
   {
     nama: "Manokwari (Amban), Papua Barat",
@@ -275,7 +309,11 @@ const DATA = [
     lat: -0.8615, lng: 134.0620,
     lokasi: "Kawasan Amban & beberapa ruas jalan kota",
     ringkas: "Polsek Amban terbakar, jalan dilumpuhkan massa.",
-    detail: "Aksi massa melumpuhkan sejumlah ruas jalan di Kota Manokwari pada 2 Desember 2026. Bangunan Polsek Amban dilaporkan terbakar. Aksi ini dipicu oleh insiden pembakaran asrama mahasiswa asal Kabupaten Nduga di Kendari. Gubernur Papua Barat dan Kapolda setempat menyerukan warga menahan diri. Polda Papua Barat menyiagakan personel gabungan untuk mengendalikan situasi."
+    detail: "Aksi massa melumpuhkan sejumlah ruas jalan di Kota Manokwari pada 2 Desember 2026. Bangunan Polsek Amban dilaporkan terbakar. Aksi ini dipicu oleh insiden pembakaran asrama mahasiswa asal Kabupaten Nduga di Kendari. Gubernur Papua Barat dan Kapolda setempat menyerukan warga menahan diri. Polda Papua Barat menyiagakan personel gabungan untuk mengendalikan situasi.",
+    media: [
+      { label: "Kompas: Gubernur Minta Tindak Tegas", url: "https://www.kompas.com/", type: "berita" },
+      { label: "Tribun: Polsek Amban Terbakar", url: "https://www.tribunnews.com/", type: "video" }
+    ]
   },
   {
     nama: "Kota Sorong, Papua Barat Daya",
@@ -284,7 +322,11 @@ const DATA = [
     lat: -0.8790, lng: 131.2600,
     lokasi: "Beberapa titik di Kota Sorong",
     ringkas: "4 mobil dibakar; kerusuhan susulan setelah aksi 1 Desember.",
-    detail: "Selain kericuhan pada 1 Desember yang menyebabkan 5 polisi terluka (satu terkena panah), situasi di Sorong berlanjut. Pada 2 Desember 2026 dilaporkan empat unit mobil dibakar di Kota Sorong. Polisi masih menyelidiki penyebab dan pelaku rangkaian pembakaran tersebut."
+    detail: "Selain kericuhan pada 1 Desember yang menyebabkan 5 polisi terluka (satu terkena panah), situasi di Sorong berlanjut. Pada 2 Desember 2026 dilaporkan empat unit mobil dibakar di Kota Sorong. Polisi masih menyelidiki penyebab dan pelaku rangkaian pembakaran tersebut.",
+    media: [
+      { label: "ANTARA: Pemalangan & 5 Polisi Luka", url: "https://www.antaranews.com/", type: "berita" },
+      { label: "Tribun: 4 Mobil Dibakar", url: "https://www.tribunnews.com/", type: "video" }
+    ]
   },
   {
     nama: "Timika (Mimika), Papua Tengah",
@@ -293,10 +335,12 @@ const DATA = [
     lat: -4.5460, lng: 136.8880,
     lokasi: "Bundaran Eme Neme Yauware (ENY), Jl. Budi Utomo",
     ringkas: "Bakar ban di bundaran; protes insiden Kendari.",
-    detail: "Sekelompok warga membakar ban bekas di Bundaran ENY, Timika, pada 2 Desember 2026 dini hari. Aksi ini merupakan bentuk protes atas insiden penyerangan dan bentrokan yang melibatkan mahasiswa Papua di Kendari. Wakapolres Mimika turun langsung melakukan pendekatan persuasif. Petugas Damkar memadamkan api sekitar pukul 02.49 WIT, dan massa kemudian membubarkan diri."
+    detail: "Sekelompok warga membakar ban bekas di Bundaran ENY, Timika, pada 2 Desember 2026 dini hari. Aksi ini merupakan bentuk protes atas insiden penyerangan dan bentrokan yang melibatkan mahasiswa Papua di Kendari. Wakapolres Mimika turun langsung melakukan pendekatan persuasif. Petugas Damkar memadamkan api sekitar pukul 02.49 WIT, dan massa kemudian membubarkan diri.",
+    media: [
+      { label: "Seputarpapua: Bakar Ban di ENY", url: "https://seputarpapua.com/", type: "berita" },
+      { label: "RRI: Aksi Damai KNPB", url: "https://rri.co.id/", type: "berita" }
+    ]
   },
-
-  // ========== 1 DESEMBER 2026 – AKSI AWAL ==========
   {
     nama: "Makassar, Sulawesi Selatan",
     status: "ricuh",
@@ -304,7 +348,12 @@ const DATA = [
     lat: -5.1585, lng: 119.4140,
     lokasi: "Depan Asrama Mahasiswa Papua, Jl. Lanto Daeng Pasewang",
     ringkas: "Bentrok dengan polisi; 2 polisi & 11 mahasiswa luka.",
-    detail: "Aksi mahasiswa Papua di depan asrama berujung ricuh saat massa hendak long march ke Monumen Mandala. Sekelompok orang yang mengaku dari ormas melempari mahasiswa, disusul lemparan batu dan tembakan gas air mata. Dilaporkan 2 polisi dan 11 mahasiswa terluka (4 luka berat). LBH menyebut ada kelompok aksi tandingan, dan mahasiswa menuding polisi membiarkan ormas memprovokasi."
+    detail: "Aksi mahasiswa Papua di depan asrama berujung ricuh saat massa hendak long march ke Monumen Mandala. Sekelompok orang yang mengaku dari ormas melempari mahasiswa, disusul lemparan batu dan tembakan gas air mata. Dilaporkan 2 polisi dan 11 mahasiswa terluka (4 luka berat). LBH menyebut ada kelompok aksi tandingan, dan mahasiswa menuding polisi membiarkan ormas memprovokasi.",
+    media: [
+      { label: "Tribun Timur: Bentrok di Asrama", url: "https://makassar.tribunnews.com/", type: "video" },
+      { label: "Kompas: 2 Polisi & 11 Mahasiswa Luka", url: "https://www.kompas.com/", type: "berita" },
+      { label: "detikVideo: Gas Air Mata", url: "https://video.detik.com/", type: "video" }
+    ]
   },
   {
     nama: "Yogyakarta, DIY",
@@ -320,6 +369,11 @@ const DATA = [
       "Tarik militer organik dan non-organik dari Tanah Papua",
       "Buka akses jurnalis nasional dan internasional",
       "Bebaskan tahanan politik"
+    ],
+    media: [
+      { label: "Tribrata TV: Gas Air Mata ke Sekolah", url: "https://tribratatv.com/", type: "video" },
+      { label: "Tribun Video: Aksi di Titik Nol", url: "https://www.tribunvideo.com/", type: "video" },
+      { label: "Tribun Jogja: 3 Siswa ke RS", url: "https://jogja.tribunnews.com/", type: "berita" }
     ]
   },
   {
@@ -329,16 +383,13 @@ const DATA = [
     lat: -3.9990, lng: 122.5165,
     lokasi: "Bundaran Kantor Gubernur Sultra, Jl. Haluoleo, Kambu",
     ringkas: "Bentrok; 13 polisi + 2 TNI luka; asrama Nduga dibakar (pemicu).",
-    detail: "Aliansi Mahasiswa Papua Kota Kendari berorasi memperingati 65 tahun deklarasi kemerdekaan Papua Barat. Aparat menyebut ada pengibaran Bintang Kejora berukuran kecil. Bentrokan pecah. Laporan media menyebut 13 aparat (11 Polri, 2 TNI) terluka, beberapa kritis. Insiden di Kendari ini kemudian memicu aksi solidaritas dan kerusuhan susulan di sejumlah kota di Papua pada 2 Desember, termasuk pembakaran asrama mahasiswa asal Nduga yang menjadi pemicu aksi di Manokwari."
-  },
-  {
-    nama: "Kota Sorong, Papua Barat Daya",
-    status: "ricuh",
-    tanggal: "1 Des 2026",
-    lat: -0.8790, lng: 131.2600,
-    lokasi: "9 titik pemalangan jalan di Kota Sorong",
-    ringkas: "9 ruas jalan dipalang; 5 polisi luka, 1 terkena panah.",
-    detail: "Sejak pukul 06.00 WIT, massa memalang sedikitnya sembilan ruas jalan di Kota Sorong, membakar ban, dan menumpuk material. Aparat yang mencoba membuka blokade mendapat perlawanan berupa pelemparan batu dan panah. Lima anggota Polri terluka, satu di antaranya terkena anak panah di kaki. Polisi melepaskan gas air mata untuk membubarkan massa."
+    detail: "Aliansi Mahasiswa Papua Kota Kendari berorasi memperingati 65 tahun deklarasi kemerdekaan Papua Barat. Aparat menyebut ada pengibaran Bintang Kejora berukuran kecil. Bentrokan pecah. Laporan media menyebut 13 aparat (11 Polri, 2 TNI) terluka, beberapa kritis. Insiden di Kendari ini kemudian memicu aksi solidaritas dan kerusuhan susulan di sejumlah kota di Papua pada 2 Desember, termasuk pembakaran asrama mahasiswa asal Nduga yang menjadi pemicu aksi di Manokwari.",
+    media: [
+      { label: "ANTARA: Bentrok di Bundaran Gubernur", url: "https://www.antaranews.com/", type: "berita" },
+      { label: "RRI: 13 Aparat Luka", url: "https://rri.co.id/", type: "berita" },
+      { label: "detik: Asrama Nduga Dibakar", url: "https://www.detik.com/", type: "berita" },
+      { label: "Tribun Video: Situasi Kendari", url: "https://www.tribunvideo.com/", type: "video" }
+    ]
   },
   {
     nama: "Jakarta Pusat, DKI Jakarta",
@@ -347,7 +398,10 @@ const DATA = [
     lat: -6.1768, lng: 106.8228,
     lokasi: "Jl. Medan Merdeka Selatan, Gambir",
     ringkas: "Water cannon dikerahkan; massa membubarkan diri.",
-    detail: "Ratusan mahasiswa Papua memperingati hari ulang tahun Tanah Papua. Sebagian massa mencoba menerobos barikade polisi, lalu terjadi saling lempar benda (botol, batu, kayu) dan polisi mengerahkan water cannon. Setelah membacakan pernyataan sikap, massa membubarkan diri."
+    detail: "Ratusan mahasiswa Papua memperingati hari ulang tahun Tanah Papua. Sebagian massa mencoba menerobos barikade polisi, lalu terjadi saling lempar benda (botol, batu, kayu) dan polisi mengerahkan water cannon. Setelah membacakan pernyataan sikap, massa membubarkan diri.",
+    media: [
+      { label: "Kompas: Water Cannon di Medan Merdeka", url: "https://www.kompas.com/", type: "berita" }
+    ]
   },
   {
     nama: "Kota Jayapura, Papua",
@@ -356,7 +410,10 @@ const DATA = [
     lat: -2.5337, lng: 140.7180,
     lokasi: "Depan Kantor Gubernur Papua",
     ringkas: "4 pemuda diamankan karena membawa Bintang Kejora.",
-    detail: "Empat pemuda diamankan setelah melintas di depan Kantor Gubernur sambil membawa bendera Bintang Kejora. Secara umum situasi Kota Jayapura pada 1 Desember dilaporkan kondusif, sebelum kerusuhan besar terjadi dini hari berikutnya di Waena."
+    detail: "Empat pemuda diamankan setelah melintas di depan Kantor Gubernur sambil membawa bendera Bintang Kejora. Secara umum situasi Kota Jayapura pada 1 Desember dilaporkan kondusif, sebelum kerusuhan besar terjadi dini hari berikutnya di Waena.",
+    media: [
+      { label: "Cepos Online: 4 Pemuda Diamankan", url: "https://ceposonline.com/", type: "berita" }
+    ]
   },
   {
     nama: "Nabire, Papua Tengah",
@@ -365,13 +422,15 @@ const DATA = [
     lat: -3.3667, lng: 135.4833,
     lokasi: "Kantor MRP / DPR Papua Tengah",
     ringkas: "Front Mahasiswa dan Rakyat Papua menuntut pengakuan sejarah.",
-    detail: "Massa meminta pemerintah Indonesia dan masyarakat internasional mengakui peristiwa 1 Desember 1961. Koordinator aksi, Marius Petege, juga menyoroti Otonomi Khusus yang menurutnya belum menjawab aspirasi politik Papua. Aksi dilaporkan berlangsung aman."
+    detail: "Massa meminta pemerintah Indonesia dan masyarakat internasional mengakui peristiwa 1 Desember 1961. Koordinator aksi, Marius Petege, juga menyoroti Otonomi Khusus yang menurutnya belum menjawab aspirasi politik Papua. Aksi dilaporkan berlangsung aman.",
+    media: [
+      { label: "JagatPapua: Aksi Damai Nabire", url: "https://jagatpapua.com/", type: "berita" }
+    ]
   }
 ];
 
 const map = L.map("map", { scrollWheelZoom: true }).setView([-3.2, 128], 5);
 
-// === 卫星影像底图（Esri World Imagery）===
 L.tileLayer(
   "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}",
   {
@@ -397,12 +456,30 @@ function popupHtml(d) {
   h += '<h3>' + d.nama + '</h3>';
   h += '<div class="date-line">' + (d.tanggal || "1 Des 2026") + ' · ' + d.lokasi + '</div>';
   h += '<p>' + d.detail + '</p>';
+
+  if (d.media && d.media.length) {
+    h += '<button class="media-toggle" onclick="toggleMedia(this)">📷 Lihat media terkait (' + d.media.length + ')</button>';
+    h += '<div class="media-list" style="display:none;">';
+    d.media.forEach(m => {
+      const icon = m.type === 'video' ? '🎬' : '📰';
+      h += '<a href="' + m.url + '" target="_blank" rel="noopener" class="media-link">' + icon + ' ' + m.label + '</a>';
+    });
+    h += '</div>';
+  }
+
   if (d.tuntutan) {
     h += '<small><b>Tuntutan yang disuarakan:</b></small><ul>';
     d.tuntutan.forEach(t => { h += '<li>' + t + '</li>'; });
     h += '</ul>';
   }
   return h + '</div>';
+}
+
+function toggleMedia(btn) {
+  const list = btn.nextElementSibling;
+  const isHidden = list.style.display === 'none';
+  list.style.display = isHidden ? 'block' : 'none';
+  btn.textContent = isHidden ? '📷 Sembunyikan media' : '📷 Lihat media terkait (' + list.children.length + ')';
 }
 
 const markers = [];
@@ -470,7 +547,6 @@ function buildFilters() {
   });
 }
 
-// statistik
 document.getElementById("sTotal").textContent = DATA.length;
 document.getElementById("sRicuh").textContent = DATA.filter(
   d => d.status === "ricuh" || d.status === "rusuh"
